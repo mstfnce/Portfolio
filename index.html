@@ -45,7 +45,13 @@ kbd{font:500 11px var(--mono);border:1px solid var(--line2);border-bottom-width:
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:pointer}
 .hud{position:absolute;top:12px;left:12px;right:12px;display:flex;align-items:flex-start;gap:12px;pointer-events:none;z-index:2}
 .rh{flex:1 1 auto;max-width:980px}
-.rh .path{margin:0;font:500 12px var(--mono);color:var(--c)}
+.rtabs{display:flex;gap:3px;padding:3px;width:max-content;max-width:100%;border:1px solid var(--line);border-radius:10px;background:rgba(12,19,27,.92);pointer-events:auto;margin-bottom:8px}
+.rt{font:500 12px var(--mono);height:28px;padding:0 10px;border:1px solid transparent;border-radius:7px;color:var(--dim);display:inline-flex;align-items:center;gap:6px;white-space:nowrap;flex:none}
+.rt i{font-style:normal;color:var(--dim);opacity:.8}
+.rt:hover{color:var(--ink);background:rgba(160,180,200,.08)}
+.rt.cur{color:var(--ink);border-color:rgba(89,195,255,.5);background:rgba(89,195,255,.1)}
+.rt.cur i{color:var(--c)}
+.rt.ok::after{content:'✓';color:var(--g);font-size:11px}
 .rh h2{margin:2px 0 2px;font:700 22px/1.15 var(--sans)}
 .rh .intro{margin:0 0 8px;font-size:13.5px;line-height:1.45;color:var(--dim);max-width:62ch}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;pointer-events:auto}
@@ -58,7 +64,7 @@ kbd{font:500 11px var(--mono);border:1px solid var(--line2);border-bottom-width:
 .chip.on{border-color:var(--g);color:var(--ink)}
 .quest{flex:none;pointer-events:auto;font:500 12px var(--mono);color:var(--ink2);background:rgba(12,19,27,.92);border:1px solid var(--line);border-radius:8px;padding:6px 12px;white-space:nowrap}
 .quest b{color:var(--ink);font-weight:600}.quest .ok{color:var(--g)}
-@media (max-width:700px){.hud{flex-direction:column;gap:6px;left:10px;right:10px}.rh{width:100%}.rh h2{font-size:18px}.rh .intro{display:none}.chips{flex-wrap:nowrap;overflow-x:auto;}.chip{flex:none;max-width:170px}.chips{scrollbar-width:none;margin-right:-10px;padding-right:10px}.chips::-webkit-scrollbar{display:none}.quest{position:absolute;top:0;right:0;padding:3px 8px;font-size:11px}}
+@media (max-width:700px){.hud{flex-direction:column;gap:6px;left:10px;right:10px}.rh{width:100%}.rh h2{font-size:18px}.rh .intro{display:none}.rtabs{overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap}.rtabs::-webkit-scrollbar{display:none}.chips{flex-wrap:nowrap;overflow-x:auto;}.chip{flex:none;max-width:170px}.chips{scrollbar-width:none;margin-right:-10px;padding-right:10px}.chips::-webkit-scrollbar{display:none}.quest{display:none}}
 
 /* ---------- bilgi kartı (masaüstü, nesneye bağlı) ---------- */
 .ic{position:absolute;left:0;top:0;width:min(370px,calc(100% - 24px));background:rgba(10,16,23,.97);border:1px solid rgba(89,195,255,.32);border-radius:12px;padding:18px 20px 20px;box-shadow:0 18px 40px -12px rgba(0,0,0,.75);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s;z-index:3;overflow:auto;overscroll-behavior:contain;will-change:transform}
@@ -130,6 +136,14 @@ body.plain #plain{display:block}
 .btn.pri{background:var(--c);border-color:var(--c);color:#05121c}
 .btn.pri:hover{background:#a6e1ff;color:#05121c}
 .btn.sm{height:36px;padding:0 13px;font-size:13.5px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px 48px;align-items:start}
+.glance{margin-top:46px;border:1px solid var(--line2);border-radius:16px;padding:6px 20px;background:var(--pn)}
+.glance h2{margin:14px 0 4px;font:600 12px var(--mono);color:var(--c);letter-spacing:.04em}
+.glance div{padding:12px 0;border-top:1px solid var(--line)}
+.glance h2+div{border-top:0}
+.glance small{display:block;font:500 11.5px var(--mono);color:var(--dim);margin-bottom:3px}
+.glance b{display:block;font:600 15px/1.45 var(--sans);color:var(--ink)}
+@media (max-width:900px){.hero{grid-template-columns:1fr}.glance{margin-top:0}}
 .stackline{display:flex;flex-wrap:wrap;gap:8px;margin:30px 0 0;padding:0;list-style:none}
 .stackline li{font:500 13px var(--mono);color:var(--ink2);padding:5px 11px;border:1px solid var(--line2);border-radius:8px}
 .stackline li.m{color:var(--c);border-color:rgba(89,195,255,.42);background:rgba(89,195,255,.06)}
@@ -201,7 +215,7 @@ body.plain #plain{display:block}
   <div class="stage" id="stage">
     <canvas id="cv" role="img" aria-label="Karakterin yürüdüğü portföy koridoru. Aynı içerik klasik görünümde de var."></canvas>
     <div class="hud" id="hud">
-      <div class="rh"><p class="path" id="rhP"></p><h2 id="rhT"></h2><p class="intro" id="rhI"></p><div class="chips" id="chips"></div></div>
+      <div class="rh"><nav class="rtabs" id="rtabs" aria-label="Odalar arası geçiş"></nav><h2 id="rhT"></h2><p class="intro" id="rhI"></p><div class="chips" id="chips"></div></div>
       <div class="quest" id="quest" aria-live="polite"></div>
     </div>
     <div class="ic" id="ic" role="region" aria-live="polite" aria-label="Nesne bilgisi"><p class="k" id="icK"></p><h3 id="icT"></h3><div class="body" id="icB"></div></div>
@@ -337,6 +351,7 @@ function buildPlain(){
 </nav>
 <div class="wrap">
   <header class="hero">
+   <div>
     <p class="eye">$ whoami</p>
     <h1>Mustafa İnce</h1>
     <p class="role">Backend Developer · <span>.NET / ASP.NET Core</span></p>
@@ -348,6 +363,14 @@ function buildPlain(){
       <a class="btn" href="Mustafa_Ince_CV.pdf" target="_blank" rel="noopener noreferrer">CV'yi aç (PDF) ↗</a>
     </div>
     <ul class="stackline">${['C#','ASP.NET Core','Web API','EF Core','SQL Server','PostgreSQL'].map(s=>`<li class="m">${s}</li>`).join('')}${['Docker','Linux','Git','React'].map(s=>`<li>${s}</li>`).join('')}</ul>
+   </div>
+   <aside class="glance" aria-label="Bir bakışta">
+    <h2>BİR BAKIŞTA</h2>
+    <div><small>Ana uzmanlık</small><b>C#, ASP.NET Core Web API, EF Core</b></div>
+    <div><small>Veri ve altyapı</small><b>SQL Server, PostgreSQL, Docker, Linux</b></div>
+    <div><small>Son deneyim</small><b>${esc(EXP.org)} · ${esc(EXP.role)} (${esc(EXP.date)})</b></div>
+    <div><small>Eğitim</small><b>Haliç Üniversitesi · Yazılım Mühendisliği, 4. sınıf</b></div>
+   </aside>
   </header>
 
   <section class="ps" id="p-deneyim"><h2 class="sh"><span>01</span>Deneyim</h2>
@@ -761,15 +784,22 @@ function setScene(to,init){
 }
 function chip(txt,num,o){const b=document.createElement('button');b.className='chip'+(o.ok?' ok':'')+(o.ft?' ft':'');
   const i=document.createElement('i');i.textContent=num;const s=document.createElement('span');s.textContent=txt;b.append(i,s);b.addEventListener('click',o.click);chipsEl.append(b);return b}
+function renderTabs(){
+  const nav=$('#rtabs');nav.replaceChildren();
+  const mk=(label,num,id)=>{const b=document.createElement('button');const cur=scene===id;
+    b.className='rt'+(cur?' cur':'')+(id!=='hall'&&visited.has(id)?' ok':'');if(cur)b.setAttribute('aria-current','page');
+    const i=document.createElement('i');i.textContent=num;b.append(i,document.createTextNode(label));
+    b.addEventListener('click',()=>{if(scene===id||trans)return;P.moved=true;go(id)});nav.append(b)};
+  mk('Koridor','⌂','hall');ROOMS.forEach((d,k)=>mk(d.n,String(k+1),d.id));
+}
 function renderHud(){
-  const r=room();$('#rhP').textContent=r?r.p:'~/koridor · odalar';
+  const r=room();renderTabs();
   const t=$('#rhT'),i=$('#rhI');t.textContent=r?r.n:'';t.hidden=!r;i.textContent=r?r.intro:'';i.hidden=!r;
   chipsEl.replaceChildren();
-  if(!r)ROOMS.forEach((d,k)=>chip(d.n,String(k+1),{ok:visited.has(d.id),click:()=>{P.moved=true;go(d.id)}}));
-  else{chip('Koridor','←',{click:()=>go('hall')});
-    r.items.forEach((it,k)=>chip(it.t,it.feat?'★':String(k+1),{ok:seen.has(r.id+':'+k),ft:it.feat,click:()=>{P.moved=true;target={x:it.x,act:null}}}))}
+  chipsEl.hidden=!r;
+  if(r)r.items.forEach((it,k)=>chip(it.t,it.feat?'★':String(k+1),{ok:seen.has(r.id+':'+k),ft:it.feat,click:()=>{P.moved=true;target={x:it.x,act:null}}}));
 }
-function syncChips(){const r=room();if(!r)return;const bs=chipsEl.querySelectorAll('.chip');r.items.forEach((_,k)=>{const b=bs[k+1];if(!b)return;b.classList.toggle('on',curItem===k);b.classList.toggle('ok',seen.has(r.id+':'+k))})}
+function syncChips(){const r=room();if(!r)return;const bs=chipsEl.querySelectorAll('.chip');r.items.forEach((_,k)=>{const b=bs[k];if(!b)return;b.classList.toggle('on',curItem===k);b.classList.toggle('ok',seen.has(r.id+':'+k))})}
 function setQuest(){const r=room();
   if(r){const n=r.items.filter((_,i)=>seen.has(r.id+':'+i)).length;quest.innerHTML=`<b>${n}/${r.items.length}</b> incelendi`+(n===r.items.length?' <span class="ok">✓</span>':'')}
   else{const n=visited.size;quest.innerHTML=`Keşif · <b>${n}/${ROOMS.length}</b> oda`+(n>=ROOMS.length?' <span class="ok">✓</span>':'')}}
