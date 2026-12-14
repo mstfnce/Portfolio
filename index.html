@@ -463,7 +463,7 @@ function resize(){
   cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
   small=W<700;coarse=matchMedia('(pointer:coarse)').matches;compact=small||coarse;
   DH=clamp(H*.36,140,250);U=DH/200;S=clamp(U*1.12,.82,1.5);DW=Math.round(DH*.6);
-  FY=Math.round(H*(coarse?.64:.77));
+  FY=Math.round(H*(coarse?.64:.82));
   measureHud();layout();initAmb();
   vig=ctx.createRadialGradient(W/2,H*.55,Math.min(W,H)*.35,W/2,H*.55,Math.max(W,H)*.78);vig.addColorStop(0,'rgba(0,0,0,0)');vig.addColorStop(1,'rgba(0,0,0,.5)');
   P.x=clamp(P.x,30,worldW()-30);
