@@ -814,18 +814,10 @@ function buildRooms(
         {
           kind: "frame",
           yearBadge: "2026",
-          title: isTr ? "İSBAK · İhaleBak" : "İSBAK · İhaleBak",
+          title: experience.organization,
           subtitle: `${experience.role} · ${experience.fullOrganization}`,
           date: experience.date,
-          list: experience.groups[0].items,
-        },
-        {
-          kind: "frame",
-          yearBadge: "2026",
-          title: isTr ? "İSBAK · staj" : "İSBAK · internship",
-          subtitle: experience.groups[1].title,
-          date: experience.date,
-          list: experience.groups[1].items,
+          list: experience.groups.flatMap((group) => group.items),
         },
         {
           kind: "frame",
