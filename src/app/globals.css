@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --bg: #06090d;
+  --win: #080d13;
+  --pn: #0c131b;
+  --pn2: #111a24;
+  --line: rgba(160, 180, 200, 0.14);
+  --line2: rgba(160, 180, 200, 0.26);
+  --ink: #e8eef4;
+  --ink2: #c3cfdb;
+  --dim: #8796a8;
+  --g: #3ef08f;
+  --c: #59c3ff;
+  --a: #ffb547;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-win: var(--win);
+  --color-panel: var(--pn);
+  --color-panel-2: var(--pn2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink2);
+  --color-dim: var(--dim);
+  --color-accent-green: var(--g);
+  --color-accent-cyan: var(--c);
+  --color-accent-amber: var(--a);
+  --font-sans: var(--font-space-grotesk), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  overflow-x: clip;
+}
+
+:focus-visible {
+  outline: 2px solid var(--c);
+  outline-offset: 2px;
+}
+
+kbd {
+  font: 500 11px var(--font-mono);
+  border: 1px solid var(--line2);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  padding: 1px 6px;
+  color: var(--ink);
+  background: var(--pn);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
