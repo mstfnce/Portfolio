@@ -12,6 +12,7 @@ import {
   PROP_BASE_WIDTHS,
   clamp,
   createCodeSnippets,
+  resolveCanvasFonts,
 } from "./constants";
 import {
   drawCardConnector,
@@ -147,6 +148,11 @@ export class CorridorEngine {
     this.metrics.reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
+
+    // Text widths are measured in resize(), so measure again once fonts load.
+    void resolveCanvasFonts(document.documentElement).then(() => {
+      if (!this.destroyed) this.resize();
+    });
 
     this.loadProgress();
     this.syncRoomsFromDataset();

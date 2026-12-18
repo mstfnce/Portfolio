@@ -10,10 +10,36 @@ export const COLORS = {
   bgDark: "#06090d",
 } as const;
 
+const MONO_FALLBACK = "ui-monospace, Consolas, monospace";
+const SANS_FALLBACK = "system-ui, -apple-system, sans-serif";
+
+/**
+ * Canvas `ctx.font` does not understand CSS `var()`: a font string that
+ * contains one is invalid and silently ignored (the canvas stays at its
+ * default 10px sans-serif). `resolveCanvasFonts()` replaces these fallbacks
+ * with the real font-family names that next/font puts in the CSS variables.
+ */
 export const FONTS = {
-  mono: "var(--font-jetbrains-mono), 'JetBrains Mono', ui-monospace, Consolas, monospace",
-  sans: "var(--font-space-grotesk), 'Space Grotesk', system-ui, -apple-system, sans-serif",
-} as const;
+  mono: MONO_FALLBACK,
+  sans: SANS_FALLBACK,
+};
+
+export function resolveCanvasFonts(root: HTMLElement): Promise<void> {
+  const style = getComputedStyle(root);
+  const mono = style.getPropertyValue("--font-jetbrains-mono").trim();
+  const sans = style.getPropertyValue("--font-space-grotesk").trim();
+  if (mono) FONTS.mono = `${mono}, ${MONO_FALLBACK}`;
+  if (sans) FONTS.sans = `${sans}, ${SANS_FALLBACK}`;
+
+  // Make sure the font files are loaded before the canvas relies on them.
+  const loads = [
+    `500 16px ${FONTS.mono}`,
+    `700 16px ${FONTS.mono}`,
+    `500 16px ${FONTS.sans}`,
+    `700 16px ${FONTS.sans}`,
+  ].map((font) => document.fonts.load(font).catch(() => []));
+  return Promise.all(loads).then(() => undefined);
+}
 
 export const neu = (alpha: number): string => `rgba(160,180,200,${alpha})`;
 
